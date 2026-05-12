@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اعتذار خاص</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        h1 { color: #ff4d6d; margin-bottom: 30px; padding: 0 20px; }
+        .buttons { position: relative; width: 100%; height: 150px; display: flex; justify-content: center; align-items: center; }
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            transition: 0.3s;
+            touch-action: manipulation;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; z-index: 10; }
+        #noBtn { background-color: #ccc; color: #333; position: absolute; z-index: 5; }
+        #message { display: none; margin-top: 20px; color: #590d22; padding: 20px; line-height: 1.8; }
+        #message h2 { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="content">
+        <h1>تسامحيني مو؟</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="showLove()">إي</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">لا</button>
+        </div>
+    </div>
+
+    <div id="message">
+        <h2>أدري بيج تسامحيني ❤️</h2>
+        <p>لأن ما عندج خيار ثاني، أنتي باقية وياي بكل الأحوال.. <br>
+        صحيح نسيت ميلادج، بس هالشي ما يعني إن أني هاملج، <br>
+        أنتي أقرب إنسان إلي وأعز شخص أعرفه بحياتي وأكثر من أثق بيه، <br>
+        أحبج يبعد دنيتي كلها.</p>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            // حساب حدود الشاشة لضمان عدم خروج الزر
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - 20);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - 20);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function showLove() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
