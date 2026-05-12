@@ -15,55 +15,58 @@
             background-color: #fff0f3;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             text-align: center;
-            overflow: hidden; /* لمنع ظهور شريط التمرير عند هروب الزر */
+            overflow: hidden; /* يمنع ظهور أشرطة التمرير نهائياً */
         }
-        h1 { color: #ff4d6d; margin-bottom: 30px; padding: 0 20px; font-size: 24px; }
-        .buttons-container {
-            position: relative;
-            width: 100%;
-            height: 300px; /* مساحة كافية لحركة الزر */
-        }
+        h1 { color: #ff4d6d; margin-bottom: 30px; padding: 0 20px; font-size: 24px; pointer-events: none; }
+        
         button {
             padding: 15px 40px;
             font-size: 20px;
             cursor: pointer;
             border: none;
             border-radius: 25px;
-            transition: all 0.2s ease;
-            touch-action: none; /* يمنع السلوك الافتراضي للموبايل لضمان استجابة الكود */
+            transition: all 0.1s ease; /* سرعة استجابة الحركة */
+            touch-action: none;
         }
+
         #yesBtn { 
             background-color: #ff4d6d; 
             color: white; 
-            position: relative;
-            z-index: 10;
+            z-index: 100;
         }
+
         #noBtn { 
             background-color: #ccc; 
             color: #333; 
-            position: absolute; 
+            position: fixed; /* يضمن بقاء الزر داخل حدود الشاشة المرئية */
+            z-index: 99;
+            /* البداية تكون تحت زر إي بقليل */
+            top: 60%;
             left: 50%;
-            transform: translateX(-120%); /* يضعه بجانب زر نعم في البداية */
-            z-index: 5;
+            transform: translateX(-50%);
         }
+
         #message { 
             display: none; 
-            margin-top: 20px; 
             color: #590d22; 
             padding: 20px; 
             line-height: 1.8; 
-            font-size: 18px;
+            font-size: 19px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
     <div id="content">
-        <h1>تسامحيني؟ 🥺</h1>
-        <div class="buttons-container">
-            <button id="yesBtn" onclick="showLove()">إي</button>
-            <button id="noBtn" ontouchstart="moveButton(event)" onmouseover="moveButton(event)">لا</button>
-        </div>
+        <h1>تسامحيني مو؟</h1>
+        <button id="yesBtn" onclick="showLove()">إي</button>
+        <button id="noBtn" ontouchstart="moveButton(event)" onmouseover="moveButton(event)">لا</button>
     </div>
 
     <div id="message">
@@ -76,22 +79,23 @@
 
     <script>
         function moveButton(e) {
-            e.preventDefault(); // يمنع النقر الفعلي على الزر
+            if (e) e.preventDefault();
             const btn = document.getElementById('noBtn');
             
-            // حساب أبعاد الشاشة المتاحة
+            // تحديد منطقة الأمان (50 بكسل من كل جهة)
             const padding = 50;
-            const maxX = window.innerWidth - btn.clientWidth - padding;
-            const maxY = window.innerHeight - btn.clientHeight - padding;
             
-            // توليد إحداثيات عشوائية جديدة
-            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
-            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            // حساب المساحة المتاحة للحركة بدقة
+            const availableWidth = window.innerWidth - btn.clientWidth - padding;
+            const availableHeight = window.innerHeight - btn.clientHeight - padding;
             
-            // نقل الزر للمكان الجديد
+            // توليد إحداثيات تضمن بقاء الزر داخل "صندوق" الشاشة
+            const randomX = Math.floor(Math.random() * (availableWidth - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (availableHeight - padding)) + padding;
+            
             btn.style.left = randomX + 'px';
             btn.style.top = randomY + 'px';
-            btn.style.transform = 'none'; // إلغاء التوسيط البدائي
+            btn.style.transform = 'none'; // إزالة التعديل الوسطي بعد أول حركة
         }
 
         function showLove() {
